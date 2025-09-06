@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Healthcare App{% endblock %}
+
+{% block content %}
+<div class="text-center mt-5">
+    <h1>Welcome to the Healthcare App</h1>
+   {% if user.is_authenticated %}
+  <p>You are logged in as {{ user.username }}. <a href="{% url 'logout_template' %}">Logout</a></p>
+   {% else %}
+  <p>Please <a href="{% url 'login_template' %}">login</a> or <a href="{% url 'register_template' %}">register</a>.</p>
+   {% endif %}
+
+</div>
+{% endblock %}

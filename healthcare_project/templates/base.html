@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Healthcare App{% endblock %}</title>
+   {% load static %}
+<link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+    <div class="container">
+<a class="navbar-brand" href="{% url 'home_template' %}">Healthcare App</a>
+<ul class="navbar-nav ms-auto">
+    {% if user.is_authenticated %}
+        <li class="nav-item"><a class="nav-link" href="#">Hello, {{ user.username }}</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'logout_template' %}">Logout</a></li>
+    {% else %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'login_template' %}">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'register_template' %}">Register</a></li>
+    {% endif %}
+</ul>
+
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    {% block content %}
+    {% endblock %}
+</div>
+
+</body>
+</html>
